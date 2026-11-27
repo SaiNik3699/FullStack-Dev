@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 3 · Day 5 — Objects, Destructuring &amp; Spread</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <p class="eyebrow">Week 3 · Day 5</p>
+    <h1>Objects, destructuring &amp; spread</h1>
+    <p class="lede">
+      Arrays hold things in order; objects hold them by <em>name</em>. Today:
+      how to read them, pull them apart, copy them safely — and build a
+      shopping cart where every change produces a brand new cart.
+    </p>
+    <p class="hint">
+      Everything below is also in the Console —
+      <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>J</kbd> on Mac,
+      <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>J</kbd> on Windows.
+    </p>
+  </header>
+
+  <main>
+    <h2>The cart</h2>
+
+    <div class="cart-wrap">
+      <table id="cart">
+        <caption>After eight operations, each of which returned a new cart.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Item</th>
+            <th scope="col" class="num">Price</th>
+            <th scope="col" class="num">Qty</th>
+            <th scope="col" class="num">Line</th>
+          </tr>
+        </thead>
+        <tbody><!-- filled by exercises.js --></tbody>
+      </table>
+
+      <dl id="totals"><!-- filled by exercises.js --></dl>
+    </div>
+
+    <h2>Walkthrough</h2>
+    <div id="blocks"><!-- filled by exercises.js --></div>
+
+    <h2>Reading an object safely</h2>
+    <table class="chooser">
+      <thead>
+        <tr><th scope="col">You write</th><th scope="col">When the thing is missing</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>obj.key</code></td><td><code>undefined</code> — fine</td></tr>
+        <tr><td><code>obj.a.b</code></td><td><strong>TypeError</strong> if <code>a</code> is missing</td></tr>
+        <tr><td><code>obj.a?.b</code></td><td><code>undefined</code> — safe</td></tr>
+        <tr><td><code>obj.a?.b ?? 'x'</code></td><td><code>'x'</code> — safe, with a fallback</td></tr>
+        <tr><td><code>obj.a || 'x'</code></td><td><code>'x'</code> — but also for <code>0</code> and <code>''</code></td></tr>
+      </tbody>
+    </table>
+
+    <h2>Worth remembering</h2>
+    <dl class="rules">
+      <dt>Dot for known names, brackets for variables</dt>
+      <dd><code>user.city</code> when you type the name; <code>user[key]</code>
+          when the name is in a variable.</dd>
+
+      <dt>Destructuring matches keys, not order</dt>
+      <dd><code>const { price, name } = product</code> works regardless of how
+          the object was written. Arrays are the opposite — purely positional.</dd>
+
+      <dt>In a spread, the last mention wins</dt>
+      <dd><code>{ ...base, price: 99 }</code> overrides;
+          <code>{ price: 99, ...base }</code> gets overridden.</dd>
+
+      <dt>Spread copies one level only</dt>
+      <dd>Nested arrays and objects are still shared. Use
+          <code>structuredClone()</code> for a genuinely independent copy.</dd>
+
+      <dt>Never store what you can calculate</dt>
+      <dd>The cart stores items. Subtotal, GST and total are worked out from
+          them every time, so they can never disagree.</dd>
+    </dl>
+  </main>
+
+  <footer>
+    <p>Week 3 · Day 5 — objects, destructuring, spread, template literals.
+       Tomorrow: build day. Sunday: revision.</p>
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="exercises.js"></script>
+</body>
+</html>
