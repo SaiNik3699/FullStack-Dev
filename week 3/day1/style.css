@@ -1,0 +1,58 @@
+@charset "utf-8";
+
+/* Week 3 · Day 1 — styling is Week 1 and 2 material; today's lesson is the
+   JavaScript. Kept short on purpose. */
+
+:root {
+  --ink: #16212e; --muted: #637688; --accent: #0d7d74; --accent-dk: #09574f;
+  --wash: #e6f4f2; --surface: #fff; --alt: #f6f9fa; --line: #dce6ea;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--surface); color: var(--ink);
+       font-family: var(--font); line-height: 1.6; }
+
+.head, main, footer { max-width: 58rem; margin-inline: auto; padding-inline: 1.25rem; }
+.head { padding-block: 2.5rem 1rem; }
+footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2.5rem; margin-top: 2rem; }
+
+h1 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2;
+     font-size: clamp(1.8rem, 5vw, 2.6rem); letter-spacing: -.02em; margin: 0 0 .5rem; }
+.eyebrow { font-size: .78rem; font-weight: 700; letter-spacing: .08em;
+           text-transform: uppercase; color: var(--accent); margin: 0 0 .3rem; }
+.lead { font-size: 1.05rem; color: var(--muted); max-width: 60ch; margin: 0; }
+.muted { color: var(--muted); font-size: .88rem; margin: 0; }
+kbd, code { font-family: var(--mono); font-size: .85em; background: var(--alt);
+            border: 1px solid var(--line); padding: .1em .4em; border-radius: 4px;
+            color: var(--accent-dk); }
+
+/* Each exercise is appended by the script. Grid: as many as fit. */
+main { display: grid; gap: 1rem;
+       grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); }
+
+main section { padding: 1.1rem 1.25rem; background: var(--surface);
+               border: 1px solid var(--line); border-left: 3px solid var(--accent);
+               border-radius: 10px; }
+
+main h2 { display: flex; align-items: baseline; gap: .6rem;
+          font-family: Georgia, serif; font-size: 1.05rem;
+          color: var(--accent-dk); margin: 0 0 .6rem; }
+main h2 span { display: inline-grid; place-items: center;
+               width: 1.6rem; height: 1.6rem; flex: 0 0 auto;
+               background: var(--accent); color: #fff;
+               font-family: var(--mono); font-size: .78rem; border-radius: 50%; }
+
+main pre { margin: 0; overflow-x: auto; font-family: var(--mono);
+           font-size: .8rem; line-height: 1.7; color: var(--ink);
+           background: var(--alt); border: 1px solid var(--line);
+           border-radius: 8px; padding: .8rem .9rem; white-space: pre; }
+
+/* The two-platform keyboard hint under the intro. */
+.keys { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem;
+        list-style: none; margin: .75rem 0; padding: 0; }
+.keys li { display: flex; align-items: center; gap: .4rem; font-size: .88rem; }
+.keys b { color: var(--accent-dk); font-size: .78rem; text-transform: uppercase;
+          letter-spacing: .06em; margin-right: .2rem; }
+.keys span { color: var(--muted); }

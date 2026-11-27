@@ -1,0 +1,81 @@
+@charset "utf-8";
+
+/* Week 3 · Day 2 — styling is Week 1 and 2 material. Today's lesson is
+   the JavaScript, so this stays short. */
+
+:root {
+  --ink: #16212e; --muted: #637688; --accent: #0d7d74; --accent-dk: #09574f;
+  --wash: #e6f4f2; --surface: #fff; --alt: #f6f9fa; --line: #dce6ea;
+  --fizz: #0d7d74; --buzz: #b4591f; --both: #8a3ffc;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--surface); color: var(--ink);
+       font-family: var(--font); line-height: 1.6; }
+
+.head, main, footer { max-width: 60rem; margin-inline: auto; padding-inline: 1.25rem; }
+.head { padding-block: 2.5rem 1rem; }
+footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2.5rem; margin-top: 2rem; }
+
+h1 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2;
+     font-size: clamp(1.8rem, 5vw, 2.6rem); letter-spacing: -.02em; margin: 0 0 .5rem; }
+h2 { font-family: Georgia, serif; font-size: 1.25rem; color: var(--accent-dk); margin: 0 0 .4rem; }
+h3 { font-family: Georgia, serif; font-size: 1rem; color: var(--accent-dk); margin: 0 0 .5rem; }
+p  { margin: 0 0 1rem; max-width: 62ch; }
+.eyebrow { font-size: .78rem; font-weight: 700; letter-spacing: .08em;
+           text-transform: uppercase; color: var(--accent); margin: 0 0 .3rem; }
+.lead { font-size: 1.05rem; color: var(--muted); max-width: 60ch; }
+.muted { color: var(--muted); font-size: .88rem; margin: 0; }
+kbd, code { font-family: var(--mono); font-size: .85em; background: var(--alt);
+            border: 1px solid var(--line); padding: .1em .4em; border-radius: 4px;
+            color: var(--accent-dk); }
+
+.keys { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem;
+        list-style: none; margin: .75rem 0 0; padding: 0; }
+.keys li { display: flex; align-items: center; gap: .4rem; font-size: .88rem; }
+.keys b { color: var(--accent-dk); font-size: .78rem; text-transform: uppercase;
+          letter-spacing: .06em; }
+.keys span { color: var(--muted); }
+
+/* The console-mirror blocks, in a Grid that reflows on its own. */
+#blocks { display: grid; gap: 1rem;
+          grid-template-columns: repeat(auto-fit, minmax(21rem, 1fr)); }
+#blocks section { padding: 1.1rem 1.25rem; background: var(--surface);
+                  border: 1px solid var(--line); border-left: 3px solid var(--accent);
+                  border-radius: 10px; }
+#blocks pre { margin: 0; overflow-x: auto; font-family: var(--mono);
+              font-size: .78rem; line-height: 1.7; background: var(--alt);
+              border: 1px solid var(--line); border-radius: 8px;
+              padding: .75rem .85rem; white-space: pre; }
+
+main > section { padding-block: 2rem 0; }
+.wide { border-top: 1px solid var(--line); margin-top: 2rem; }
+
+/* FizzBuzz grid — 100 cells, as many per row as fit. */
+#fizzbuzz { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr));
+            gap: .35rem; list-style: none; margin: 0; padding: 0; }
+#fizzbuzz li { display: grid; place-items: center; padding: .45rem .2rem;
+               background: var(--alt); border: 1px solid var(--line);
+               border-radius: 6px; font-family: var(--mono); font-size: .78rem; }
+#fizzbuzz .fizz { background: var(--wash); color: var(--fizz); font-weight: 700;
+                  border-color: var(--fizz); }
+#fizzbuzz .buzz { background: #fdf1e7; color: var(--buzz); font-weight: 700;
+                  border-color: var(--buzz); }
+#fizzbuzz .both { background: #f3ecfe; color: var(--both); font-weight: 700;
+                  border-color: var(--both); }
+.k { padding: .1em .45em; border-radius: 5px; font-size: .9em; }
+.k.fizz { background: var(--wash); color: var(--fizz); }
+.k.buzz { background: #fdf1e7; color: var(--buzz); }
+.k.both { background: #f3ecfe; color: var(--both); }
+
+/* Multiplication table */
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+#times { border-collapse: collapse; width: 100%; min-width: 34rem;
+         font-family: var(--mono); font-size: .78rem; }
+#times th, #times td { border: 1px solid var(--line); padding: .4rem .2rem;
+                       text-align: center; }
+#times thead th, #times tbody th { background: var(--wash); color: var(--accent-dk);
+                                   font-weight: 700; }
+#times .diag { background: var(--accent); color: #fff; font-weight: 700; }

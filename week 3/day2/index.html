@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- Week 3 · Day 2 (Tuesday) — conditions and loops.
+     FizzBuzz and a multiplication table, both built by loops at runtime.
+     Open the Console: Mac Cmd+Option+J, Windows Ctrl+Shift+J or F12. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Conditions and loops in JavaScript — FizzBuzz and a multiplication table." />
+  <title>JS day 2 — conditions and loops</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="head">
+    <p class="eyebrow">Week 3 · Tuesday · JavaScript basics</p>
+    <h1>Conditions and loops</h1>
+    <p class="lead">
+      Everything on this page is empty in the HTML. The numbers, the
+      FizzBuzz grid and all 144 table cells are written by loops when the
+      page loads — open the Console to watch it happen.
+    </p>
+    <ul class="keys">
+      <li><b>Mac</b><kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>J</kbd></li>
+      <li><b>Windows / Linux</b><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>J</kbd>
+          <span>or <kbd>F12</kbd></span></li>
+    </ul>
+  </header>
+
+  <main>
+    <!-- The script appends one block per topic here. -->
+    <section id="blocks"></section>
+
+    <section class="wide">
+      <h2>FizzBuzz, 1 to 100</h2>
+      <p>
+        Multiples of 3 are <b class="k fizz">Fizz</b>, of 5
+        <b class="k buzz">Buzz</b>, of both <b class="k both">FizzBuzz</b>.
+        The trick is testing 15 <em>first</em>.
+      </p>
+      <ol id="fizzbuzz"></ol>
+    </section>
+
+    <section class="wide">
+      <h2>Multiplication table, 12 × 12</h2>
+      <p>
+        One loop for the rows, another inside it for the cells — 144 passes
+        in total. The diagonal is where row equals column.
+      </p>
+      <div class="scroll"><table id="times"></table></div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="muted">Edit <code>exercises.js</code>, save, reload. Week 3 · Day 2.</p>
+  </footer>
+
+  <script src="exercises.js" defer></script>
+</body>
+</html>

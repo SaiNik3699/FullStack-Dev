@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 3 · Day 3 — Functions, Arrow Functions, Scope</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <p class="eyebrow">Week 3 · Day 3</p>
+    <h1>Functions, arrow functions &amp; scope</h1>
+    <p class="lede">
+      A function is a named, reusable block of steps. Today: how to write one
+      three different ways, what a function can and cannot see, and five small
+      utilities worth keeping.
+    </p>
+    <p class="hint">
+      Everything below is also in the Console —
+      <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>J</kbd> on Mac,
+      <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>J</kbd> on Windows.
+    </p>
+  </header>
+
+  <main>
+    <h2>The five utilities</h2>
+    <table id="utils">
+      <caption>Each function does one thing, and is named for that thing.</caption>
+      <thead>
+        <tr><th scope="col">Call</th><th scope="col">Result</th></tr>
+      </thead>
+      <tbody><!-- filled by exercises.js --></tbody>
+    </table>
+
+    <h2>Walkthrough</h2>
+    <div id="blocks"><!-- filled by exercises.js --></div>
+
+    <h2>Worth remembering</h2>
+    <dl class="rules">
+      <dt>A function should do one thing</dt>
+      <dd>If you need "and" to describe it, it is probably two functions.</dd>
+
+      <dt>Name it for what it returns</dt>
+      <dd><code>slugify</code>, <code>clamp</code>, <code>initials</code> — verbs
+          or nouns that tell you the answer before you read the body.</dd>
+
+      <dt>Return early</dt>
+      <dd><code>clamp</code> returns three separate times instead of nesting
+          <code>if / else if / else</code>. Flat code is easier to read.</dd>
+
+      <dt>Scope looks outward</dt>
+      <dd>A function can read the variables around where it was written.
+          Nothing outside can reach in.</dd>
+
+      <dt>Arrow vs declaration</dt>
+      <dd>Arrows are shorter and are what you will write most. Declarations are
+          hoisted, so they can be called before their line.</dd>
+    </dl>
+  </main>
+
+  <footer>
+    <p>Week 3 · Day 3 — functions, arrow functions, scope.
+       Tomorrow: arrays and array methods.</p>
+  </footer>
+
+  <script src="exercises.js"></script>
+</body>
+</html>
