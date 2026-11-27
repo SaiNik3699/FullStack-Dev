@@ -1,0 +1,225 @@
+@charset "utf-8";
+
+/* Week 3 · Day 4 — presentation only. The lesson is in exercises.js. */
+
+:root {
+  --ink:    #16242b;
+  --muted:  #51666f;
+  --line:   #d7e0e3;
+  --paper:  #fbfcfc;
+  --card:   #ffffff;
+  --accent: #0d7d74;
+  --code-bg:#f2f6f6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink:    #e6edef;
+    --muted:  #a3b4bb;
+    --line:   #2b3a41;
+    --paper:  #121a1e;
+    --card:   #18232a;
+    --accent: #4fd1c5;
+    --code-bg:#101a1f;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 2.5rem 1.25rem 4rem;
+  max-width: 58rem;
+  margin-inline: auto;
+  font: 16px/1.65 Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+/* ---------- header ---------- */
+
+.eyebrow {
+  margin: 0;
+  font: 600 0.78rem/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+h1 {
+  margin: 0.4rem 0 0.6rem;
+  font-size: clamp(1.7rem, 4.5vw, 2.4rem);
+  line-height: 1.15;
+}
+
+.lede { margin: 0 0 1rem; font-size: 1.06rem; }
+
+.hint {
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  border-left: 3px solid var(--accent);
+  background: var(--code-bg);
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+kbd {
+  padding: 0.1em 0.4em;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--card);
+  font: 0.85em ui-monospace, Menlo, Consolas, monospace;
+  color: var(--ink);
+}
+
+h2 {
+  margin: 2.6rem 0 1rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.3rem;
+}
+
+/* ---------- summary strip ---------- */
+
+#summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 1px;
+  margin: 0 0 1.5rem;
+  border: 1px solid var(--line);
+  background: var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+#summary div {
+  padding: 0.75rem 0.9rem;
+  background: var(--card);
+}
+
+#summary dt {
+  font: 600 0.7rem/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+#summary dd {
+  margin: 0.35rem 0 0;
+  font: 600 1.1rem/1.2 ui-sans-serif, system-ui, sans-serif;
+  color: var(--accent);
+}
+
+/* ---------- tables ---------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.92rem;
+}
+
+caption {
+  margin-bottom: 0.6rem;
+  text-align: left;
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: var(--muted);
+}
+
+th, td {
+  padding: 0.5rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+thead th {
+  border-bottom: 2px solid var(--accent);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+tbody tr:nth-child(odd) { background: var(--code-bg); }
+
+/* Sold out: dimmed, but still AA-legible. */
+tr.out td { color: var(--muted); }
+tr.out td:nth-child(2)::after {
+  content: " · sold out";
+  font-size: 0.78em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.chooser { margin-bottom: 1rem; }
+
+code {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.92em;
+}
+
+/* ---------- walkthrough blocks ---------- */
+
+#blocks section {
+  margin-bottom: 1.1rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+#blocks h3 {
+  margin: 0 0 0.6rem;
+  font: 600 0.98rem/1.3 ui-sans-serif, system-ui, sans-serif;
+  color: var(--accent);
+}
+
+pre {
+  margin: 0;
+  overflow-x: auto;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ---------- rules list ---------- */
+
+.rules { margin: 0; }
+
+.rules dt {
+  margin-top: 1rem;
+  font: 600 1rem/1.4 ui-sans-serif, system-ui, sans-serif;
+}
+
+.rules dd { margin: 0.2rem 0 0; color: var(--muted); }
+
+footer {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ---------- phones ---------- */
+
+@media (max-width: 34rem) {
+  #catalogue thead { display: none; }
+  #catalogue tr { display: block; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+  #catalogue tbody tr:nth-child(odd) { background: none; }
+  #catalogue td { display: flex; justify-content: space-between; gap: 1rem;
+                  padding: 0.2rem 0; border: 0; text-align: right; }
+  #catalogue td::before {
+    content: attr(data-label);
+    font: 600 0.72rem/1.6 ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+}

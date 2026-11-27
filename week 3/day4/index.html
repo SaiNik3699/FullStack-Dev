@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 3 · Day 4 — Arrays &amp; Array Methods</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <p class="eyebrow">Week 3 · Day 4</p>
+    <h1>Arrays &amp; array methods</h1>
+    <p class="lede">
+      <code>map</code>, <code>filter</code>, <code>reduce</code> and
+      <code>find</code> each take a function as an argument — which is exactly
+      what yesterday was about. Today they process a real product list.
+    </p>
+    <p class="hint">
+      Everything below is also in the Console —
+      <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>J</kbd> on Mac,
+      <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>J</kbd> on Windows.
+    </p>
+  </header>
+
+  <main>
+    <h2>The catalogue</h2>
+    <dl id="summary"><!-- filled by exercises.js --></dl>
+
+    <table id="catalogue">
+      <caption>Twelve products, rendered with <code>.map()</code>. Sold-out rows are dimmed.</caption>
+      <thead>
+        <tr>
+          <th scope="col">SKU</th>
+          <th scope="col">Product</th>
+          <th scope="col">Category</th>
+          <th scope="col" class="num">Price</th>
+          <th scope="col" class="num">Stock</th>
+          <th scope="col" class="num">Rating</th>
+        </tr>
+      </thead>
+      <tbody><!-- filled by exercises.js --></tbody>
+    </table>
+
+    <h2>Walkthrough</h2>
+    <div id="blocks"><!-- filled by exercises.js --></div>
+
+    <h2>Choosing the right one</h2>
+    <table class="chooser">
+      <thead>
+        <tr><th scope="col">You want…</th><th scope="col">Use</th><th scope="col">You get back</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Every item, changed</td><td><code>map</code></td><td>A new array, same length</td></tr>
+        <tr><td>Only some items</td><td><code>filter</code></td><td>A new array, shorter</td></tr>
+        <tr><td>One item</td><td><code>find</code></td><td>The item, or <code>undefined</code></td></tr>
+        <tr><td>Where it is</td><td><code>findIndex</code></td><td>A number, or <code>-1</code></td></tr>
+        <tr><td>One value from many</td><td><code>reduce</code></td><td>Whatever you build</td></tr>
+        <tr><td>A yes/no about any</td><td><code>some</code></td><td><code>true</code> / <code>false</code></td></tr>
+        <tr><td>A yes/no about all</td><td><code>every</code></td><td><code>true</code> / <code>false</code></td></tr>
+      </tbody>
+    </table>
+
+    <h2>Worth remembering</h2>
+    <dl class="rules">
+      <dt>These four do not change the original</dt>
+      <dd><code>map</code>, <code>filter</code> and <code>find</code> read the
+          array and hand you something new. <code>sort</code> and
+          <code>reverse</code> <em>do</em> change it — sort a copy.</dd>
+
+      <dt>Always give <code>reduce</code> a starting value</dt>
+      <dd>Without it the first item becomes the accumulator, and an empty array
+          throws.</dd>
+
+      <dt><code>find</code> returns the item, <code>filter</code> an array</dt>
+      <dd>Even when only one thing matches, <code>filter</code> hands back an
+          array of one.</dd>
+
+      <dt><code>sort()</code> compares as text by default</dt>
+      <dd><code>[10, 9, 100].sort()</code> gives <code>[10, 100, 9]</code>.
+          Numbers need <code>(a, b) =&gt; a - b</code>.</dd>
+
+      <dt>Chaining reads top to bottom</dt>
+      <dd>Each method passes its array to the next. Filter early so later steps
+          do less work.</dd>
+    </dl>
+  </main>
+
+  <footer>
+    <p>Week 3 · Day 4 — arrays and array methods.
+       Tomorrow: objects, and destructuring.</p>
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="exercises.js"></script>
+</body>
+</html>
