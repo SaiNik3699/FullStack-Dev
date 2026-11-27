@@ -232,10 +232,9 @@ const lamp  = PRODUCTS.find(p => p.id === 'FU-501');
 
 const steps = [];
 let cart = createCart();
-const step = (label) => {
-  const { count, total } = totals(cart);      // destructuring, used for real
-  steps.push({ label, count, total });        // ...and shorthand keys
-};
+// Keep the CART ITSELF, not a copy of its numbers. That is only safe
+// because every operation returns a new cart — see section 14 of the notes.
+const step = (label) => steps.push({ label, cart });
 
 step('empty cart');
 cart = addItem(cart, stand);        step('add Laptop stand');
@@ -247,11 +246,18 @@ cart = removeItem(cart, 'ST-601');  step('remove the SSD');
 cart = applyCoupon(cart, 'MERN25'); step('apply MERN25');
 
 out('The cart, step by step',
-  ...steps.map(({ label, count, total }) =>
-    `${label.padEnd(20)} ${String(count).padStart(2)} items   ${formatINR(total)}`),
+  ...steps.map(({ label, cart }) => {
+    const { count, total } = totals(cart);   // worked out NOW, from a stored cart
+    return `${label.padEnd(20)} ${String(count).padStart(2)} items` +
+           `   ${formatINR(total)}`;
+  }),
   ``,
-  `Each line is a DIFFERENT cart object. Nothing was modified in place —`,
-  `which is why a step-by-step history like this is even possible.`);
+  `distinct cart objects kept: ` +
+    `${new Set(steps.map(s => s.cart)).size} of ${steps.length}`,
+  ``,
+  `Every line reads a DIFFERENT cart that is still intact. Make addItem`,
+  `mutate instead, and all eight entries become the same object — every`,
+  `row would then show the final total.`);
 
 const t = totals(cart);
 out('Final totals',
