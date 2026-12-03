@@ -128,7 +128,8 @@ img, svg { max-width: 100%; }
                    color: var(--brand-dark); }
 
 .btn-invert { background: #fff; border-color: #fff; color: var(--deep); }
-.btn-invert:hover { background: var(--sand); border-color: var(--sand); color: var(--deep); }
+.btn-invert:hover { background: var(--sand); border-color: var(--sand);
+                    color: var(--deep); }
 
 .btn-small { padding: .5rem 1rem; font-size: .88rem; }
 .btn-block { display: block; text-align: center; }
@@ -137,7 +138,8 @@ img, svg { max-width: 100%; }
 @media (prefers-color-scheme: dark) {
   .btn { color: var(--deep); }
   .btn-ghost { color: var(--brand); }
-  .btn-invert { background: var(--brand); border-color: var(--brand); color: var(--deep); }
+  .btn-invert { background: var(--brand); border-color: var(--brand);
+                color: var(--deep); }
 }
 
 /* ---------- 4 · header ---------- */
@@ -373,7 +375,8 @@ img, svg { max-width: 100%; }
 @media (prefers-color-scheme: dark) { .badge { color: var(--deep); } }
 
 .price { margin: .4rem 0 .1rem; }
-.price strong { font: 700 2rem/1 ui-sans-serif, system-ui, sans-serif; color: var(--ink); }
+.price strong { font: 700 2rem/1 ui-sans-serif, system-ui, sans-serif;
+                color: var(--ink); }
 .price span { font: .9rem/1 ui-sans-serif, system-ui, sans-serif; color: var(--muted); }
 
 .plan-note { margin: 0 0 1.1rem; font-size: .88rem; color: var(--muted); }
@@ -508,10 +511,12 @@ details p { margin: .7rem 0 0; color: var(--muted); }
 
 .site-footer ul { margin: 0; padding: 0; list-style: none;
                   font: .92rem/2 ui-sans-serif, system-ui, sans-serif; }
-.site-footer a { color: var(--body); text-decoration: none; transition: color var(--ease); }
+.site-footer a { color: var(--body); text-decoration: none;
+                 transition: color var(--ease); }
 .site-footer a:hover { color: var(--brand-dark); text-decoration: underline; }
 
-.fine { margin: 0; font: .9rem/1.5 ui-sans-serif, system-ui, sans-serif; color: var(--muted); }
+.fine { margin: 0; font: .9rem/1.5 ui-sans-serif, system-ui, sans-serif;
+         color: var(--muted); }
 
 .disclaimer {
   margin: 0;
