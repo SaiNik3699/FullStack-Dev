@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 3 · Day 6 — Thirty JavaScript Exercises</title>
+  <meta name="description"
+        content="Build day: thirty JavaScript exercises with a
+                 hand-written test runner that proves each one works.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="skip" href="#sheet">Skip to the exercises</a>
+
+  <header>
+    <p class="eyebrow">Week 3 · Day 6 — build day</p>
+    <h1>Thirty exercises, and something that checks them</h1>
+    <p class="lede">
+      A build day has no new syntax. The job is to take five days of
+      separate lessons and make one thing out of them — so the thing
+      is a test runner, written by hand in about eighty lines, and
+      thirty exercises for it to run.
+    </p>
+    <p class="hint">
+      Every solution below is printed from
+      <code>solution.toString()</code>, so the code on screen is
+      literally the code that ran. The console has the same results
+      as a table — <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>J</kbd> on
+      Mac, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>J</kbd> on Windows.
+    </p>
+  </header>
+
+  <div id="score" role="status">Running…</div>
+
+  <nav id="filter" aria-label="Filter exercises by topic">
+    <button type="button" data-topic="all" aria-pressed="true">
+      All thirty
+    </button>
+    <button type="button" data-topic="types" aria-pressed="false">
+      Types &amp; operators
+    </button>
+    <button type="button" data-topic="flow" aria-pressed="false">
+      Conditions &amp; loops
+    </button>
+    <button type="button" data-topic="functions" aria-pressed="false">
+      Functions &amp; scope
+    </button>
+    <button type="button" data-topic="arrays" aria-pressed="false">
+      Arrays
+    </button>
+    <button type="button" data-topic="objects" aria-pressed="false">
+      Objects &amp; spread
+    </button>
+  </nav>
+
+  <main>
+    <div id="sheet"><!-- filled by runner.js --></div>
+
+    <h2>Proof the ticks mean something</h2>
+    <p class="aside">
+      Thirty green ticks prove nothing on their own — a runner that
+      has never gone red might not be running at all. So one
+      deliberately broken solution is kept beside the thirty and
+      shown failing. It is not counted in the score above.
+    </p>
+    <div id="proof"><!-- filled by runner.js --></div>
+
+    <h2>Where each day ended up</h2>
+    <table class="map">
+      <thead>
+        <tr>
+          <th scope="col">Day</th>
+          <th scope="col">What it was</th>
+          <th scope="col">Exercises</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>1</b></td>
+          <td>Variables, data types, operators</td>
+          <td>1–6 — the type bug, coercion, falsy values, floats</td>
+        </tr>
+        <tr>
+          <td><b>2</b></td>
+          <td>Conditions and loops</td>
+          <td>7–12 — branch order, boundaries, early return</td>
+        </tr>
+        <tr>
+          <td><b>3</b></td>
+          <td>Functions, arrow functions, scope</td>
+          <td>13–18 — closures, higher-order functions, let vs var</td>
+        </tr>
+        <tr>
+          <td><b>4</b></td>
+          <td>Arrays — map, filter, reduce, find</td>
+          <td>19–24 — chaining, grouping, and what sort mutates</td>
+        </tr>
+        <tr>
+          <td><b>5</b></td>
+          <td>Objects, destructuring, spread</td>
+          <td>25–30 — defaults, shallow copies, the capstone</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>What the runner taught me</h2>
+    <dl class="rules">
+      <dt>A function that returns can be tested; one that prints can
+          only be watched</dt>
+      <dd>Day 2 printed FizzBuzz to the console. Exercise 7 returns
+          an array, and that single change is what lets a machine
+          check it instead of a person.</dd>
+
+      <dt>Assertions belong on the boundaries</dt>
+      <dd>Exercise 8 checks 90, 89.9, 60 and 59.9 — not 75. Bugs in
+          an if/else chain live on the line, never in the middle.</dd>
+
+      <dt>Print values honestly</dt>
+      <dd><code>JSON.stringify</code> turns <code>undefined</code>
+          into nothing and <code>NaN</code> into <code>null</code>.
+          The runner handles those before JSON sees them, or half
+          the results would be lies.</dd>
+
+      <dt>Never throw inside a test</dt>
+      <dd>A thrown assertion stops the twenty-nine after it. Every
+          check returns a plain object instead, so one bad answer
+          costs one row.</dd>
+
+      <dt>Show the code that actually ran</dt>
+      <dd><code>solution.toString()</code> rather than a copy of the
+          source. A copy drifts; a reference cannot.</dd>
+    </dl>
+  </main>
+
+  <footer>
+    <p>
+      Week 3 · Day 6 — build day. Thirty exercises across the week's
+      five lessons, and a runner to prove them. Tomorrow: revision.
+    </p>
+  </footer>
+
+  <script src="runner.js"></script>
+  <script src="exercises.js"></script>
+</body>
+</html>

@@ -1,0 +1,396 @@
+@charset "utf-8";
+
+/* Week 3 · Day 6 — presentation only.
+   The lesson is in runner.js and exercises.js. Same palette as the
+   rest of week 3, plus one pass colour and one fail colour. */
+
+:root {
+  --ink:     #16242b;
+  --muted:   #51666f;
+  --line:    #d7e0e3;
+  --paper:   #fbfcfc;
+  --card:    #ffffff;
+  --accent:  #0d7d74;
+  --on-accent: #ffffff;
+  --code-bg: #f2f6f6;
+  --ok:      #0b6b3a;
+  --ok-bg:   #edf7f1;
+  --bad:     #b3261e;
+  --bad-bg:  #fdf0ef;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink:     #e6edef;
+    --muted:   #a3b4bb;
+    --line:    #2b3a41;
+    --paper:   #121a1e;
+    --card:    #18232a;
+    --accent:  #4fd1c5;
+    --on-accent: #0f1a1e;
+    --code-bg: #101a1f;
+    --ok:      #5ddc9a;
+    --ok-bg:   #12251d;
+    --bad:     #ff9a8f;
+    --bad-bg:  #2a1715;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 2.5rem 1.25rem 4rem;
+  max-width: 62rem;
+  margin-inline: auto;
+  font: 16px/1.65 Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+/* ---------- skip link ---------- */
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 10;
+}
+
+/* ---------- header ---------- */
+
+.eyebrow {
+  margin: 0;
+  font: 600 0.78rem/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+h1 {
+  margin: 0.4rem 0 0.6rem;
+  font-size: clamp(1.7rem, 4.5vw, 2.4rem);
+  line-height: 1.15;
+}
+
+.lede { margin: 0 0 1rem; font-size: 1.06rem; }
+
+.hint {
+  margin: 0 0 1.5rem;
+  padding: 0.7rem 0.9rem;
+  border-left: 3px solid var(--accent);
+  background: var(--code-bg);
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+kbd {
+  padding: 0.1em 0.4em;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--card);
+  font: 0.85em ui-monospace, Menlo, Consolas, monospace;
+  color: var(--ink);
+}
+
+h2 {
+  margin: 3rem 0 1rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.3rem;
+}
+
+code {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.92em;
+}
+
+/* ---------- scoreboard ---------- */
+
+#score {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin-bottom: 1rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  font: 1rem/1.4 ui-sans-serif, system-ui, sans-serif;
+  color: var(--muted);
+  text-align: center;
+}
+
+#score strong {
+  font-size: 1.1rem;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+#score.all-green {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+}
+
+#score.all-green strong { color: var(--ok); }
+
+#score .sep { padding: 0 0.5rem; opacity: 0.5; }
+
+/* ---------- topic filter ---------- */
+
+#sheet, #proof, h2 { scroll-margin-top: 5.5rem; }
+
+#filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.75rem;
+}
+
+#filter button {
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--muted);
+  font: 0.86rem/1.2 ui-sans-serif, system-ui, sans-serif;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+#filter button:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+#filter button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+#filter button:focus-visible,
+.skip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- one exercise ---------- */
+
+.ex {
+  /* The scoreboard is sticky at the top, so anything scrolled to by
+     the skip link or scrollIntoView would land underneath it. This
+     reserves the room. */
+  scroll-margin-top: 5.5rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--ok);
+  border-radius: 8px;
+  background: var(--card);
+  overflow: hidden;
+}
+
+.ex.bad { border-left-color: var(--bad); }
+
+.ex > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.85rem 1.15rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--code-bg);
+}
+
+.ex .n {
+  font: 600 0.95rem/1 ui-monospace, Menlo, Consolas, monospace;
+  color: var(--muted);
+}
+
+.ex h3 {
+  flex: 1 1 18rem;
+  margin: 0;
+  font: 600 1rem/1.35 ui-sans-serif, system-ui, sans-serif;
+  color: var(--ink);
+}
+
+.ex .topic,
+.ex .verdict {
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font: 600 0.7rem/1.5 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ex .topic {
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.ex.ok  .verdict { background: var(--ok-bg);  color: var(--ok); }
+.ex.bad .verdict { background: var(--bad-bg); color: var(--bad); }
+
+.ex .brief {
+  margin: 0;
+  padding: 0.95rem 1.15rem;
+  color: var(--muted);
+  font-size: 0.97rem;
+}
+
+.ex .src {
+  margin: 0;
+  padding: 0.95rem 1.15rem;
+  border-top: 1px dashed var(--line);
+  border-bottom: 1px dashed var(--line);
+  background: var(--code-bg);
+  overflow-x: auto;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  tab-size: 2;
+}
+
+/* ---------- the assertions ---------- */
+
+.checks {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.86rem;
+}
+
+.checks th {
+  padding: 0.5rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.checks td {
+  padding: 0.45rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.checks tr:last-child td { border-bottom: 0; }
+
+.checks .mark {
+  width: 2rem;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.checks tr.ok  .mark { color: var(--ok); }
+.checks tr.bad .mark { color: var(--bad); }
+.checks tr.bad { background: var(--bad-bg); }
+
+.checks .expr { width: 46%; }
+.checks .got, .checks .want { width: 23%; }
+.checks tr.bad .got code { color: var(--bad); font-weight: 600; }
+
+.checks code { word-break: break-word; }
+
+/* ---------- supporting sections ---------- */
+
+.aside {
+  margin: 0 0 1.25rem;
+  padding: 0.7rem 0.9rem;
+  border-left: 3px solid var(--line);
+  background: var(--code-bg);
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+
+.map {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.9rem;
+}
+
+.map th, .map td {
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.map thead th {
+  border-bottom: 2px solid var(--accent);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.rules { margin: 0; }
+
+.rules dt {
+  margin-top: 1.1rem;
+  font: 600 1rem/1.4 ui-sans-serif, system-ui, sans-serif;
+}
+
+.rules dd { margin: 0.2rem 0 0; color: var(--muted); }
+
+footer {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ---------- phones ---------- */
+
+@media (max-width: 40rem) {
+  body { padding: 1.75rem 0.9rem 3rem; }
+
+  .checks thead { display: none; }
+
+  .checks tr {
+    display: block;
+    padding: 0.5rem 0.7rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .checks td {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.15rem 0;
+    border: 0;
+    text-align: right;
+  }
+
+  .checks .mark { justify-content: flex-start; text-align: left; }
+
+  .checks .expr, .checks .got, .checks .want { width: auto; }
+
+  .checks .got::before  { content: 'got'; }
+  .checks .want::before { content: 'expected'; }
+
+  .checks .got::before, .checks .want::before {
+    font: 600 0.7rem/1.6 ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
