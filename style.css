@@ -1,8 +1,6 @@
 @charset "utf-8";
 
-/* Landing page for GitHub Pages. Everything here is Week 1 and 2 material:
-   custom properties, the box model, Flexbox, Grid, transitions, and a
-   mobile-first media query. */
+/* Landing page for GitHub Pages, styled with concepts introduced in Weeks 1 and 2. */
 
 :root {
   --ink: #16212e; --muted: #637688; --accent: #0d7d74;

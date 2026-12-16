@@ -23,11 +23,16 @@ week 2/   Responsive design and Git
   day2/   The gallery made responsive — media queries, mobile-first
   day3/   Polished buttons and cards — transitions, hover, CSS variables
   docs/   Notes for each day
+
+week 4/   DOM and async JavaScript
+  monday/ through friday/  Daily exercises and Word notes
+  saturday/        To-do and weather projects
+  sunday/           Revision quiz
 ```
 
 ## Running anything
 
-Every page is plain HTML and CSS. Open the `index.html` you want:
+Pages are static HTML, CSS, and JavaScript files. Open the `index.html` you want:
 
 ```bash
 open "week 2/day3/index.html"
@@ -46,7 +51,8 @@ cd "week 1" && npm install && npm start
 |---|---|---|
 | 1 | How the web works, HTML and CSS | Complete |
 | 2 | Responsive design and Git | In progress |
-| 3–4 | JavaScript, DOM, async | — |
+| 3 | JavaScript basics | See the Week 3 pages |
+| 4 | DOM and async JavaScript | [Complete; published on GitHub Pages](https://sainik3699.github.io/FullStack-Dev/week%204/index.html) |
 | 5–6 | React | — |
 | 7–8 | Node, Express, databases | — |
 | 9–12 | Auth, integration, deployment, capstone | — |
